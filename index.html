@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Corner Studio</title>
+<meta name="description" content="Long, calm ambience scenes for studying, reading and winding down: snowy Christmas villages, rainy cafés and Middle-earth firesides, with a built-in focus timer.">
+<meta name="theme-color" content="#2e1a1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M2 29V13a11 11 0 0 1 22 0v16z' fill='%23f2b660'/%3E%3Cpath d='M13 3v26M2 17h22' stroke='%233b2226' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, unhurried, an evening invitation; few words, lots of glow.
+   IDEA: the page is a row of lit windows on a winter night; every video is a window you can sit beside.
+   PICTURE: an arched window at night over a snowy village, candle, mug, books and a sleeping ginger cat on the sill.
+   COLOUR and TYPE: one night palette in both themes: cocoa-wine wall, wood, candle gold, cold frost blue; IM Fell English storybook titles, Alegreya Sans text.
+   LAYOUT: scene fills the first screen, the title sits on the sill below it; shelves of windows; Focus Room as player plus clock; quiet about and footer. */
+:root{color-scheme:dark;--bg:#26161b;--wall:#2e1a1f;--wood:#3b2226;--wood2:#4f302d;--ink:#f6eadf;--mute:#cdb8aa;--gold:#f2b660;--frost:#c6dbee;--line:#ffffff1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--frost);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--frost);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:12px max(5vw,16px);background:var(--wall)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:22px/1 "IM Fell English",Georgia,serif;color:var(--ink);text-decoration:none}
+.top .l{color:var(--mute);text-decoration:none;font-weight:500;padding:10px 0}
+.top .l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #ffffff38;background:transparent;color:var(--ink);font:500 16px/1.1 "Alegreya Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{border-color:var(--frost)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2a1712;font-weight:700}
+.btn.gold:hover{background:#f8c983}
+.btn.sm{padding:0 16px;font-size:15px}
+.hero{background:var(--wall)}
+.scene{position:relative;height:clamp(290px,56vh,560px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fl{animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{from{transform:translate(0,-440px)}to{transform:translate(var(--x),0)}}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}html{scroll-behavior:auto}}
+.plate{background:var(--wood);padding:clamp(24px,3.5vw,44px) max(5vw,16px)}
+.plate .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end}
+h1{font-size:clamp(40px,6vw,66px)}
+.lede{max-width:60ch;color:var(--mute);margin-top:12px;font-size:18px}
+.when{margin-top:10px;color:var(--gold);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+h2{font-size:clamp(32px,4vw,46px)}
+.intro{max-width:62ch;color:var(--mute);margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 4px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shelf{margin-top:44px}
+.shelf-head{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.shelf-head .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:6px}
+.shelf-head h3{font-size:30px}
+.shelf-head p{color:var(--mute);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 24px}
+.card{display:flex;flex-direction:column}
+.win{position:relative;aspect-ratio:16/9;border-radius:14px 14px 4px 4px;overflow:hidden;border:6px solid var(--wood2);box-shadow:inset 0 0 0 1px #ffffff1a,0 16px 30px -18px #000}
+.paint{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px 16px;background:radial-gradient(#ffffff40 1px,transparent 1.7px) 0 0/19px 19px,radial-gradient(55% 45% at 72% 88%,var(--b) 0,transparent 72%),radial-gradient(circle at 80% 22%,#f6efd9 0 3%,transparent 3.6%),linear-gradient(var(--a),#0e1020)}
+.paint span{position:relative;z-index:1;font:clamp(19px,2.2vw,24px)/1.1 "IM Fell English",Georgia,serif;color:#fff2df;text-shadow:0 2px 12px #000c;max-width:80%}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sill{display:flex;flex-direction:column;gap:4px;flex:1;margin:0 -4px;padding:14px 18px 18px;background:var(--wood);border-radius:4px 4px 12px 12px;border-top:3px solid #6b4535}
+.sill h4{font-size:22px}
+.meta{color:var(--gold);font-size:15px;font-weight:500}
+.snd{color:var(--mute);font-size:15px}
+.sill .acts{margin-top:auto;padding-top:12px;gap:8px}
+.focus{background:var(--wall)}
+#roomwrap:fullscreen{background:var(--bg);padding:24px;overflow:auto}
+.room{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:24px;margin-top:30px;align-items:start}
+.stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:8px solid var(--wood2);background:#120b0d}
+.stage .win{position:absolute;inset:0;border:0;border-radius:0;aspect-ratio:auto;box-shadow:none}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:999px;background:var(--gold);color:#2a1712;font:700 17px/1 "Alegreya Sans",sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px #000}
+.note{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 14px;border-radius:10px;background:#120b0dde;font-size:15px}
+.under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
+.now{color:var(--mute)}
+.clock{display:grid;gap:18px;padding:24px;border-radius:16px;background:var(--wood)}
+.mode{color:var(--gold);font-weight:700}
+.time{font:500 clamp(64px,8vw,96px)/1 "Alegreya Sans",sans-serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.bar{height:6px;border-radius:9px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s linear}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend,.field>span{color:var(--mute);font-size:15px;margin-bottom:8px;padding:0}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff38;cursor:pointer}
+.chip input:checked+span{background:var(--frost);border-color:var(--frost);color:#18202e;font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--frost);outline-offset:3px}
+.field{display:grid}
+select{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #ffffff38;background:var(--bg);color:var(--ink);font:16px "Alegreya Sans",sans-serif}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.candles{display:flex;align-items:flex-end;gap:12px;height:40px}
+.candles svg{width:22px;height:40px}
+.candles ellipse{fill:#ffffff24}
+.candles rect{fill:#efe3cf}
+.candles .lit ellipse{fill:var(--gold);filter:drop-shadow(0 0 6px #f2b660)}
+.done{color:var(--mute);font-size:15px;margin-top:-8px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 64px}
+dl{margin:0;display:grid;gap:22px}
+dt{font:24px/1.15 "IM Fell English",Georgia,serif}
+dd{margin:4px 0 0;color:var(--mute)}
+.about .acts{margin-top:26px}
+.mail{margin-top:18px;color:var(--mute)}
+footer{background:var(--wall);padding:30px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+footer small{color:var(--mute);font-size:14px}
+@media (max-width:900px){.room,.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.plate .wrap{grid-template-columns:minmax(0,1fr)}.top .l{display:none}}
+@media (max-width:440px){.xs{display:none}.brand{font-size:20px}}
+@media (max-width:600px){footer .brand{flex-basis:100%}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#"><svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 29V13a11 11 0 0 1 22 0v16z" fill="#f2b660"/><path d="M13 3v26M2 17h22" stroke="#2e1a1f" stroke-width="2.5"/></svg>Cozy Corner Studio</a>
+  <a class="l" href="#scenes">Scenes</a><a class="l" href="#focus">Focus Room</a><a class="l" href="#about">About</a>
+  <a class="btn gold sm" href="https://www.youtube.com/@coozycornerstudio?sub_confirmation=1" target="_blank" rel="noopener"><span>Subscribe<span class="xs"> on YouTube</span></span></a>
+</nav>
+
+<header class="hero">
+  <div class="scene">
+    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An arched window at night looking out on a snowy village, with books, a candle, a sleeping ginger cat and a mug on the sill">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b35"/><stop offset=".62" stop-color="#2d3358"/><stop offset="1" stop-color="#5d4a6c"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a171c"/><stop offset="1" stop-color="#36201f"/></linearGradient>
+        <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1f2b"/><stop offset=".35" stop-color="#8c3546"/><stop offset=".6" stop-color="#62222f"/><stop offset="1" stop-color="#7f2e3e"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="frost" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <clipPath id="win"><path d="M390 470V250a210 210 0 0 1 420 0v220z"/></clipPath>
+        <g id="h"><rect x="-22" y="-30" width="44" height="30" fill="#3a3150"/><polygon points="-28,-29 0,-54 28,-29" fill="#e9eff7"/><rect x="-8" y="-22" width="16" height="12" fill="#f2b660"/></g>
+        <g id="t"><polygon points="0,-58 16,-24 7,-24 22,0 -22,0 -7,-24 -16,-24" fill="#24324d"/><polygon points="0,-58 8,-41 -8,-41" fill="#e9eff7"/></g>
+        <g id="b"><circle r="11" fill="url(#glow)"/><circle r="3" fill="#ffe4ad"/></g>
+      </defs>
+      <rect x="-1600" width="4400" height="560" fill="url(#wall)"/>
+      <ellipse cx="500" cy="430" rx="300" ry="170" fill="url(#glow)" opacity=".28"/>
+      <rect x="104" y="146" width="132" height="100" rx="3" fill="#6b4535"/><rect x="114" y="156" width="112" height="80" fill="#2d3358"/><path d="M114 236l34-30 24 18 22-14 32 26z" fill="#d9e3ef"/><circle cx="200" cy="178" r="8" fill="#f3ead2"/>
+      <rect x="70" y="360" width="190" height="10" rx="2" fill="#6b4535"/><path d="M100 360l6-30h28l6 30z" fill="#b86f35"/>
+      <path d="M120 330c-20-20-26-40-10-52c4 18 10 30 10 52zM120 330c16-22 30-30 44-26c-14 8-26 18-44 26zM120 330c-18-10-34-8-42 2c16 2 28 2 42-2z" fill="#5d8a64"/>
+      <rect x="176" y="318" width="12" height="42" fill="#7c2c3b"/><rect x="190" y="324" width="12" height="36" fill="#c99a52"/><rect x="204" y="314" width="12" height="46" fill="#2f4d5e"/>
+      <circle cx="1060" cy="215" r="130" fill="url(#glow)" opacity=".4"/><path d="M1060 250v-26" stroke="#9a7650" stroke-width="4"/><rect x="1050" y="248" width="20" height="6" fill="#9a7650"/><path d="M1036 224h48l-10-34h-28z" fill="#e9c58a"/>
+      <rect x="960" y="380" width="180" height="10" rx="2" fill="#6b4535"/><path d="M990 380l6-26h24l6 26z" fill="#9aa3ad"/><path d="M994 354l4-18h20l4 18z" fill="#b8c0c8"/><rect x="1002" y="330" width="12" height="6" fill="#3b2226"/><path d="M1026 344q12 4 4 22" stroke="#3b2226" stroke-width="4" fill="none"/>
+      <rect x="1060" y="362" width="22" height="18" rx="3" fill="#efe3cf"/><rect x="1092" y="362" width="22" height="18" rx="3" fill="#7c2c3b"/>
+      <g clip-path="url(#win)">
+        <rect x="390" y="40" width="420" height="430" fill="url(#sky)"/>
+        <circle cx="722" cy="128" r="64" fill="#f3ead2" opacity=".08"/><circle cx="722" cy="128" r="22" fill="#f3ead2"/>
+        <path d="M390 380Q470 342 560 362T740 350T810 360V470H390z" fill="#3a4468"/>
+        <use href="#t" x="420" y="398"/><use href="#t" transform="translate(790 396) scale(.8)"/>
+        <rect x="607" y="330" width="28" height="52" fill="#3a3150"/><polygon points="604,331 621,286 638,331" fill="#e9eff7"/><rect x="615" y="345" width="12" height="16" fill="#f2b660"/>
+        <use href="#h" transform="translate(470 398) scale(.9)"/><use href="#h" transform="translate(540 392) scale(1.1)"/><use href="#h" transform="translate(690 394)"/><use href="#h" transform="translate(752 400) scale(.85)"/>
+        <path d="M390 410Q520 386 640 402T810 396V470H390z" fill="#d9e3ef"/>
+        <use href="#t" transform="translate(588 418) scale(.7)"/><use href="#t" transform="translate(735 426) scale(.75)"/>
+        <path d="M390 446Q560 426 810 441V470H390z" fill="#eef3f9"/>
+        <g id="flakes"></g>
+        <rect x="390" y="300" width="420" height="170" fill="url(#frost)"/>
+      </g>
+      <path d="M390 470V250a210 210 0 0 1 420 0v220z" fill="none" stroke="#5b3a32" stroke-width="20"/>
+      <path d="M600 40v430M390 262h420" stroke="#5b3a32" stroke-width="9"/>
+      <path d="M300 30H415C402 120 360 230 352 300C350 380 372 460 392 560H300z" fill="url(#cur)"/>
+      <path d="M900 30H785C798 120 840 230 848 300C850 380 828 460 808 560H900z" fill="url(#cur)"/>
+      <path d="M330 40c-8 90-14 180-8 260M870 40c8 90 14 180 8 260" stroke="#3f1520" stroke-width="3" opacity=".5" fill="none"/>
+      <rect x="338" y="292" width="26" height="9" rx="4" fill="#c99a52"/><rect x="836" y="292" width="26" height="9" rx="4" fill="#c99a52"/>
+      <rect x="290" y="22" width="620" height="8" rx="4" fill="#9a7650"/><circle cx="290" cy="26" r="9" fill="#9a7650"/><circle cx="910" cy="26" r="9" fill="#9a7650"/>
+      <path d="M320 40Q600 110 880 40" stroke="#00000066" stroke-width="1.5" fill="none"/>
+      <use href="#b" x="376" y="52.6"/><use href="#b" x="432" y="62.4"/><use href="#b" x="488" y="69.4"/><use href="#b" x="544" y="73.6"/><use href="#b" x="600" y="75"/><use href="#b" x="656" y="73.6"/><use href="#b" x="712" y="69.4"/><use href="#b" x="768" y="62.4"/><use href="#b" x="824" y="52.6"/>
+      <rect x="330" y="466" width="540" height="20" rx="3" fill="#6b4535"/><rect x="330" y="466" width="540" height="3" fill="#8c5e48"/>
+      <rect x="350" y="486" width="500" height="18" fill="#3f2528"/>
+      <rect x="402" y="452" width="74" height="14" rx="2" fill="#7c2c3b"/><rect x="408" y="439" width="62" height="13" rx="2" fill="#2f4d5e"/><rect x="400" y="427" width="70" height="12" rx="2" fill="#c99a52"/>
+      <circle cx="500" cy="410" r="64" fill="url(#glow)" opacity=".75"/>
+      <rect x="492" y="418" width="16" height="48" rx="2" fill="#efe3cf"/><ellipse cx="500" cy="408" rx="4.5" ry="9.5" fill="#ffd27a"/><ellipse cx="500" cy="411" rx="2" ry="4" fill="#fff4d6"/>
+      <path d="M694 457C724 472 650 478 606 468" stroke="#d98b48" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <ellipse cx="640" cy="452" rx="56" ry="16" fill="#d98b48"/><ellipse cx="652" cy="444" rx="38" ry="6" fill="#e9a462"/>
+      <path d="M628 438v10M646 437v11M664 439v9" stroke="#b86f35" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="575,442 579,423 590,437" fill="#d98b48"/><polygon points="591,437 601,422 603,442" fill="#d98b48"/>
+      <circle cx="589" cy="451" r="16" fill="#d98b48"/><ellipse cx="586" cy="458" rx="9" ry="6" fill="#f6e6d2"/>
+      <path d="M579 449q4 3 8 0M593 449q4 3 8 0" stroke="#3b2226" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <rect x="742" y="436" width="34" height="30" rx="5" fill="#c6dbee"/><path d="M776 444q14 0 14 10t-14 10" stroke="#c6dbee" stroke-width="5" fill="none"/>
+      <path d="M753 428c-6-10 6-14 0-26M766 428c-6-10 6-14 0-26" stroke="#f6eadf" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="plate">
+    <div class="wrap">
+      <div>
+        <h1>Cozy Corner Studio</h1>
+        <p class="lede">Long, quiet scenes for studying, reading and winding down. Snowy villages, rainy cafés and old fantasy lands, each about three and a half hours, with music made for the channel.</p>
+        <p class="when">Two new scenes every week.</p>
+      </div>
+      <div class="acts"><a class="btn gold" href="#focus">Start a focus session</a><a class="btn" href="https://www.youtube.com/@coozycornerstudio" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="scenes" class="band">
+  <div class="wrap">
+    <h2>Pick a window</h2>
+    <p class="intro">Each scene is one long, unbroken loop. Play it here with a focus timer, or open it on YouTube.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Playlists"></div>
+    <div id="shelves"></div>
+  </div>
+</section>
+
+<section id="focus" class="band focus">
+  <div class="wrap" id="roomwrap">
+    <h2>Focus Room</h2>
+    <p class="intro">Choose a scene and a rhythm, then stay with one thing until the bell. Every finished focus session lights a candle.</p>
+    <div class="room">
+      <div>
+        <div class="stage" id="stage"></div>
+        <div class="under"><p class="now" id="now"></p><button class="btn sm" id="full">Full screen</button></div>
+      </div>
+      <div class="clock">
+        <p class="mode" id="mode">Focus</p>
+        <div class="time" id="time" role="timer" aria-live="off">25:00</div>
+        <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+        <div class="ctl"><button class="btn gold" id="go">Start</button><button class="btn" id="reset">Reset</button><button class="btn" id="skip">Skip to next</button></div>
+        <fieldset id="pre"><legend>Rhythm (focus and break, in minutes)</legend>
+          <label class="chip"><input type="radio" name="pre" value="25" checked><span>25 / 5</span></label>
+          <label class="chip"><input type="radio" name="pre" value="50"><span>50 / 10</span></label>
+          <label class="chip"><input type="radio" name="pre" value="90"><span>90 / 20</span></label>
+        </fieldset>
+        <label class="field"><span>Scene</span><select id="pick"></select></label>
+        <label class="chk"><input type="checkbox" id="bell" checked>Ring a soft bell when time is up</label>
+        <div class="candles" id="candles" aria-hidden="true"></div>
+        <p class="done" id="done" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band about">
+  <div class="wrap">
+    <div>
+      <h2>About the studio</h2>
+      <p class="intro">Cozy Corner Studio makes slow, warm places to spend an evening in: a café in Stockholm while the snow comes down, a bookshop in Edinburgh on a rainy night, a fire in a hobbit hole. Pick one, put your headphones on and let it run.</p>
+      <div class="acts"><a class="btn gold" href="https://www.youtube.com/@coozycornerstudio?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><a class="btn" href="https://www.pinterest.com/coozycornerstudio/" target="_blank" rel="noopener">Pinterest</a><a class="btn" href="https://x.com/cozycornrstudio" target="_blank" rel="noopener" aria-label="Cozy Corner Studio on X">X</a></div>
+      <p class="mail">Get in touch: <a href="mailto:coozycornerstudio@outlook.com">coozycornerstudio@outlook.com</a></p>
+    </div>
+    <dl>
+      <div><dt>Hours, not minutes</dt><dd>Every scene runs for about three and a half hours, long enough for a whole study block without a single click.</dd></div>
+      <div><dt>Music made for the channel</dt><dd>Soft piano, smooth jazz, Christmas songs and elvish choirs, with rain, snow and crackling fire underneath.</dd></div>
+      <div><dt>Art for your TV</dt><dd>Open any scene in the YouTube app on your television and leave it on as a moving painting for the evening.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><svg width="20" height="24" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 29V13a11 11 0 0 1 22 0v16z" fill="#f2b660"/><path d="M13 3v26M2 17h22" stroke="#2e1a1f" stroke-width="2.5"/></svg>Cozy Corner Studio</a>
+    <a href="https://www.youtube.com/@coozycornerstudio" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.pinterest.com/coozycornerstudio/" target="_blank" rel="noopener">Pinterest</a>
+    <a href="https://x.com/cozycornrstudio" target="_blank" rel="noopener" aria-label="Cozy Corner Studio on X">X</a>
+    <a href="mailto:coozycornerstudio@outlook.com">coozycornerstudio@outlook.com</a>
+    <small>© 2026 Cozy Corner Studio</small>
+  </div>
+</footer>
+
+<script>
+{
+const PL=[
+ {id:'PLDTONY8h0V_M',name:'Cozy Christmas',desc:'Snow-covered towns, festive streets and glowing little rooms, each with its own slow winter soundtrack.',v:[
+  {id:'E6dDyru3cFE',t:'Christmas Night in a Snowy Village',d:'3:30:03',s:'Skaters on the ice, falling snow and calm Christmas music',c:['#1d2b52','#f2b660']},
+  {id:'DCPhZqTJPSY',t:'Read With Me on a Snowy Christmas Night',d:'3:30:01',s:'A book by the window, snow outside and soft winter music',c:['#1a2440','#f0a85a']},
+  {id:'TrGOHhbh87I',t:'Christmas Songs in Amsterdam',d:'3:30:20',s:'Snowfall over the canals with original Christmas songs',c:['#22305a','#f5c06a']},
+  {id:'AI4o7VvrDSQ',t:'Stockholm Christmas Café',d:'3:29:51',s:'Swedish fika, falling snow and relaxing music',c:['#243049','#eeb15e']},
+  {id:'2FAYGTpeMzA',t:'Colmar Christmas Village',d:'3:34:40',s:'A warm café, snow sounds and village lights',c:['#2a2a50','#f3b55e']}]},
+ {id:'PLWA4PslNN038',name:'Wandering Middle-earth',desc:'Hobbit-hole firesides and quiet riverbanks to wander through for hours, made for studying, reading and deep focus.',v:[
+  {id:'Pan8qWp3pLg',t:'Argonath on the Anduin',d:'3:41:01',s:'An elvish choir sung in Sindarin, with river and wind',c:['#1e3a3a','#e7c27c']},
+  {id:'1gIk1kE9wKQ',t:'Rainy Evening in the Shire',d:'3:18:25',s:'Rain outside a round door and a hobbit-hole fireplace',c:['#243a2c','#eab364']}]},
+ {id:'PLCEASE9eQTf8',name:'Cozy Study &amp; Work',desc:'The coziest corners of the world, from a rainy autumn café in New York to an old bookshop in Edinburgh, with smooth jazz and gentle rain.',v:[
+  {id:'MapdvU5Nm1s',t:'New York Autumn Café',d:'3:30:01',s:'Smooth jazz and rain against the café glass',c:['#3a2a2a','#eea457']},
+  {id:'_fqrVvRfXAs',t:'Edinburgh Bookshop',d:'3:30:01',s:'Dark academia music, rain and a crackling fire',c:['#2a2633','#e39b55']},
+  {id:'lKgyye-qTho',t:'Rainy Istanbul, Galata View',d:'3:35:47',s:'Rain over the Galata Tower and a warm fireplace',c:['#2c3040','#eaa95c']},
+  {id:'fr-0mnb54Nk',t:'Winter Tent Camping in the Snow',d:'3:33:15',s:'A warm tent, a fire and snow all around',c:['#1f2a40','#f0a957']}]}
+];
+const $=s=>document.querySelector(s);
+const all=PL.flatMap(p=>p.v);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dur=s=>{const[h,m]=s.split(':');return `${+h} h ${+m} min`};
+const yt=id=>`https://www.youtube.com/watch?v=${id}`;
+const th=(id,q)=>`https://i.ytimg.com/vi/${id}/${q}.jpg`;
+let ytOK=true;
+const probe=new Image();probe.onerror=()=>{ytOK=false};probe.src=th('2FAYGTpeMzA','mqdefault');
+
+const win=v=>`<div class="win" style="--a:${v.c[0]};--b:${v.c[1]}"><div class="paint"><span>${v.t}</span></div><img alt="" loading="lazy" src="${th(v.id,'maxresdefault')}" data-id="${v.id}"></div>`;
+const card=v=>`<article class="card">${win(v)}<div class="sill"><h4>${v.t}</h4><p class="meta">${dur(v.d)}</p><p class="snd">${v.s}</p><div class="acts"><button class="btn gold sm" data-v="${v.id}">Focus here</button><a class="btn sm" href="${yt(v.id)}" target="_blank" rel="noopener" aria-label="Watch ${v.t} on YouTube">YouTube</a></div></div></article>`;
+function fix(root){root.querySelectorAll('img[data-id]').forEach(i=>{
+  const back=()=>{if(!i.dataset.f){i.dataset.f=1;i.src=th(i.dataset.id,'mqdefault')}else i.remove()};
+  i.addEventListener('error',back);
+  i.addEventListener('load',()=>{if(i.naturalWidth<=120)back()});
+})}
+
+/* shelves and tabs */
+const tabs=[{id:'all',name:'All scenes'},...PL];
+$('#tabs').innerHTML=tabs.map((t,i)=>`<button class="btn sm tab" role="tab" aria-selected="${i===0}" data-pl="${t.id}">${t.name}</button>`).join('');
+function shelves(f){
+  $('#shelves').innerHTML=PL.filter(p=>f==='all'||p.id===f).map(p=>`<div class="shelf"><div class="shelf-head"><div class="row"><h3>${p.name}</h3><a href="https://www.youtube.com/playlist?list=${p.id}" target="_blank" rel="noopener">Open the playlist on YouTube</a></div><p>${p.desc}</p></div><div class="grid">${p.v.map(card).join('')}</div></div>`).join('');
+  fix($('#shelves'));
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));shelves(b.dataset.pl)});
+$('#shelves').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
+  setScene(b.dataset.v,true);$('#focus').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* saved state */
+let st={};try{st=JSON.parse(localStorage.getItem('ccs')||'{}')||{}}catch(e){}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function save(){st.pre=pre;st.scene=cur&&cur.id;st.bell=$('#bell').checked;try{localStorage.setItem('ccs',JSON.stringify(st))}catch(e){}}
+
+/* player */
+let cur=null,playing=false;
+$('#pick').innerHTML=PL.map(p=>`<optgroup label="${p.name}">${p.v.map(v=>`<option value="${v.id}">${v.t}</option>`).join('')}</optgroup>`).join('');
+function setScene(id,play){
+  cur=all.find(v=>v.id===id)||all[0];playing=false;$('#pick').value=cur.id;
+  $('#stage').innerHTML=`${win(cur)}<button class="play" id="play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play scene</button>`;
+  fix($('#stage'));
+  $('#now').innerHTML=`Now showing: <a href="${yt(cur.id)}" target="_blank" rel="noopener">${cur.t}</a>`;
+  save();if(play)playNow();
+}
+function playNow(){
+  if(!ytOK){if(!$('#stage .note'))$('#stage').insertAdjacentHTML('beforeend','<p class="note">This preview can’t load YouTube. On coozycornerstudio.com the scene plays right here.</p>');return}
+  $('#stage').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${cur.id}?autoplay=1&rel=0&playsinline=1" title="${cur.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  playing=true;
+}
+$('#stage').addEventListener('click',e=>{if(e.target.closest('#play'))playNow()});
+$('#pick').addEventListener('change',e=>setScene(e.target.value,playing));
+
+/* timer */
+const P={'25':[25,5],'50':[50,10],'90':[90,20]};
+let pre=P[st.pre]?st.pre:'25',phase='focus',run=false,end=0,iv=0,ac=null;
+const total=()=>P[pre][phase==='focus'?0:1]*6e4;
+let left=total();
+const fmt=ms=>{const s=Math.ceil(ms/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+function draw(){
+  const name=phase==='focus'?'Focus':'Break';
+  $('#time').textContent=fmt(left);$('#mode').textContent=name;
+  $('#prog').style.width=(100*(1-left/total()))+'%';
+  $('#go').textContent=run?'Pause':(left<total()?'Resume':'Start');
+  document.title=run?`${fmt(left)} ${name} | Cozy Corner Studio`:'Cozy Corner Studio';
+}
+function tick(){left=Math.max(0,end-Date.now());if(!left)finish(true);else draw()}
+function start(){end=Date.now()+left;run=true;clearInterval(iv);iv=setInterval(tick,250);draw()}
+function pause(){left=Math.max(0,end-Date.now());run=false;clearInterval(iv);draw()}
+function finish(natural){
+  clearInterval(iv);run=false;
+  if(natural&&$('#bell').checked)bell();
+  if(phase==='focus'){if(natural)count();phase='break';left=total();if(natural)start()}
+  else{phase='focus';left=total()}
+  draw();
+}
+function bell(){if(!ac)return;try{const t=ac.currentTime;
+  [[660,.22],[990,.1],[1320,.05]].forEach(([f,g])=>{const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f;
+    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+3);
+    o.connect(v).connect(ac.destination);o.start(t);o.stop(t+3.1)})}catch(e){}}
+$('#go').addEventListener('click',()=>{
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});
+  if(run)pause();else{start();if(!playing&&ytOK&&phase==='focus')playNow()}
+});
+$('#reset').addEventListener('click',()=>{clearInterval(iv);run=false;phase='focus';left=total();draw()});
+$('#skip').addEventListener('click',()=>finish(false));
+$('#pre').addEventListener('change',e=>{pre=e.target.value;clearInterval(iv);run=false;phase='focus';left=total();save();draw()});
+$('#bell').addEventListener('change',save);
+
+/* candles */
+function count(){if(st.day!==today()){st.day=today();st.n=0}st.n=(st.n||0)+1;save();candles()}
+function candles(){
+  const n=st.day===today()?(st.n||0):0,lit=n?((n-1)%4)+1:0;
+  $('#candles').innerHTML=[0,1,2,3].map(i=>`<svg viewBox="0 0 22 40" class="${i<lit?'lit':''}"><ellipse cx="11" cy="9" rx="4.5" ry="8"/><rect x="5" y="17" width="12" height="23" rx="2"/></svg>`).join('');
+  $('#done').textContent=n?`${n} focus session${n>1?'s':''} finished today`:'Finish a focus session to light the first candle.';
+}
+
+$('#full').addEventListener('click',()=>{try{const r=$('#roomwrap');const p=document.fullscreenElement?document.exitFullscreen():r.requestFullscreen&&r.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}});
+
+/* snow */
+const g=$('#flakes'),ns='http://www.w3.org/2000/svg';
+for(let i=0;i<70;i++){const c=document.createElementNS(ns,'circle');
+  c.setAttribute('cx',390+Math.random()*420);c.setAttribute('cy',40+Math.random()*430);c.setAttribute('r',(.8+Math.random()*2).toFixed(2));
+  c.setAttribute('fill','#fff');c.setAttribute('opacity',(.45+Math.random()*.5).toFixed(2));c.setAttribute('class','fl');
+  c.style.cssText=`--d:${(7+Math.random()*8).toFixed(1)}s;--dl:-${(Math.random()*15).toFixed(1)}s;--x:${(Math.random()*30-15).toFixed(0)}px`;
+  g.appendChild(c)}
+
+/* fit the hero scene: whole window on wide screens, cropped sides on narrow ones */
+const sv=$('.scene svg');const fit=()=>sv.setAttribute('preserveAspectRatio',sv.clientWidth/sv.clientHeight>1200/560?'xMidYMax meet':'xMidYMax slice');
+const svRO=new ResizeObserver(fit);svRO.observe(sv);
+
+/* start */
+document.querySelector(`#pre input[value="${pre}"]`).checked=true;
+if(st.bell===false)$('#bell').checked=false;
+shelves('all');setScene(all.some(v=>v.id===st.scene)?st.scene:'AI4o7VvrDSQ',false);candles();draw();
+}
+</script>
+</body>
+</html>
